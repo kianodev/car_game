@@ -24,9 +24,8 @@ class Car:
     def y(self) -> float:
         return self.height / 2
 
-    def update(self, dt: float, move_forward: bool) -> None:
-        if move_forward:
-            self.z -= self.speed * dt
+    def update(self, dt: float, throttle: float) -> None:
+        self.z -= throttle * self.speed * dt
 
     def draw(self) -> None:
         pos = pr.Vector3(self.x, self.y, self.z)

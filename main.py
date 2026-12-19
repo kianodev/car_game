@@ -20,8 +20,12 @@ def main() -> None:
     camera.projection = pr.CAMERA_PERSPECTIVE
     while not pr.window_should_close():
         dt = pr.get_frame_time()
-        move_forward = pr.is_key_down(pr.KEY_W) or pr.is_key_down(pr.KEY_UP)
-        car.update(dt, move_forward)
+        throttle = 0.0
+        if pr.is_key_down(pr.KEY_W) or pr.is_key_down(pr.KEY_UP):
+            throttle += 1.0
+        if pr.is_key_down(pr.KEY_S) or pr.is_key_down(pr.KEY_DOWN):
+            throttle -= 1.0
+        car.update(dt, throttle)
         pr.begin_drawing()
         pr.clear_background(pr.RAYWHITE)
         pr.begin_mode_3d(camera)
