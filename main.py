@@ -1,5 +1,6 @@
 # car_game/main.py
 
+from car import Car
 from constants import VERSION
 from map import Map
 
@@ -10,7 +11,8 @@ def main() -> None:
     pr.init_window(1000, 600, f"Car Game v{VERSION}")
     pr.set_target_fps(60)
     world_map = Map(width=100, length=100)
-    # NOTE: Static camera will be removed once car in place
+    car = Car(x=0, z=0)
+    # NOTE: Static camera will be removed once (functional) car in place
     camera = pr.Camera3D()
     camera.position = pr.Vector3(0, 70, 100)
     camera.target = pr.Vector3(0, 0, 0)
@@ -22,6 +24,7 @@ def main() -> None:
         pr.clear_background(pr.RAYWHITE)
         pr.begin_mode_3d(camera)
         world_map.draw()
+        car.draw()
         pr.end_mode_3d()
         pr.end_drawing()
     pr.close_window()
