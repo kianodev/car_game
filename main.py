@@ -1,18 +1,17 @@
 # car_game/main.py
 
 from car import Car
-from constants import VERSION
+from constants import BUILD, VERSION
 from map import Map
 
 import pyray as pr
 
 
 def main() -> None:
-    pr.init_window(1000, 600, f"Car Game v{VERSION}")
+    pr.init_window(1000, 600, f"Car Game v{VERSION} (Build {BUILD})")
     pr.set_target_fps(60)
     world_map = Map(width=100, length=100)
     car = Car(x=0, z=0)
-    # NOTE: Static camera will be removed once (functional) car in place
     camera = pr.Camera3D()
     camera.position = pr.Vector3(0, 70, 100)
     camera.target = pr.Vector3(0, 0, 0)
@@ -20,6 +19,9 @@ def main() -> None:
     camera.fovy = 45
     camera.projection = pr.CAMERA_PERSPECTIVE
     while not pr.window_should_close():
+        dt = pr.get_frame_time()
+        move_forward = pr.is_key_down(pr.KEY_W) or pr.is_key_down(pr.KEY_UP)
+        car.update(dt, move_forward)
         pr.begin_drawing()
         pr.clear_background(pr.RAYWHITE)
         pr.begin_mode_3d(camera)

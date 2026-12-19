@@ -1,5 +1,5 @@
 # car_game/constants.py
 
-BUILD = 2
-VERFULL = "0.0.0b"
+BUILD = 3
+VERFULL = "0.0.0c"
 VERSION = "0.0.0"
