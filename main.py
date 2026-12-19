@@ -25,7 +25,12 @@ def main() -> None:
             throttle += 1.0
         if pr.is_key_down(pr.KEY_S) or pr.is_key_down(pr.KEY_DOWN):
             throttle -= 1.0
-        car.update(dt, throttle)
+        steering = 0.0
+        if pr.is_key_down(pr.KEY_A) or pr.is_key_down(pr.KEY_LEFT):
+            steering += 1.0
+        if pr.is_key_down(pr.KEY_D) or pr.is_key_down(pr.KEY_RIGHT):
+            steering -= 1.0
+        car.update(dt, throttle, steering)
         pr.begin_drawing()
         pr.clear_background(pr.RAYWHITE)
         pr.begin_mode_3d(camera)
