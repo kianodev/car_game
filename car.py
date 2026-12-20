@@ -16,6 +16,7 @@ class Car:
         max_speed: float = 50,
         max_reverse_speed: float = 10,
         acceleration: float = 10,
+        drag: float = 2.5,
         turn_speed: float = 2.5,
     ) -> None:
         self.x = x
@@ -28,6 +29,7 @@ class Car:
         self.max_speed = max_speed  # metres / sec
         self.max_reverse_speed = max_reverse_speed  # metres / sec
         self.acceleration = acceleration  # metres / sec squared
+        self.drag = drag  # metres / sec squared
         self.turn_speed = turn_speed  # radians / sec
         self.brake_locked = False
 
@@ -38,6 +40,10 @@ class Car:
     def update(self, dt: float, throttle: float, steering: float) -> None:
         if throttle == 0:
             self.brake_locked = False
+            if self.velocity > 0:
+                self.velocity = max(0, self.velocity - self.drag * dt)
+            elif self.velocity < 0:
+                self.velocity = min(0, self.velocity + self.drag * dt)
         elif throttle > 0:
             if self.velocity < 0:
                 self.velocity = min(0, self.velocity + self.acceleration * dt)
