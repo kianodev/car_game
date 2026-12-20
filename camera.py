@@ -14,27 +14,35 @@ class Camera:
         fovy: float = 45,
         reverse_delay: float = 0.25,
         flip_speed: float = 6,
+        min_distance: float = 5,
+        max_distance: float = 50,
+        zoom_speed: float = 20,
     ) -> None:
         self.distance = distance
         self.height = height
         self.reverse_delay = reverse_delay
         self.flip_speed = flip_speed  # radians / sec
-        self.reverse_timer = 0.0
-        self.reverse_yaw_offset = 0.0
+        self.min_distance = min_distance
+        self.max_distance = max_distance
+        self.zoom_speed = zoom_speed
+        self.reverse_timer = 0
+        self.reverse_yaw_offset = 0
         self.camera = pr.Camera3D()
         self.camera.up = pr.Vector3(0, 1, 0)
         self.camera.fovy = fovy
         self.camera.projection = pr.CAMERA_PERSPECTIVE
 
-    def update(self, dt: float, car: Car, is_reversing: bool) -> None:
+    def update(self, dt: float, car: Car, is_reversing: bool, zoom: float = 0) -> None:
+        self.distance -= zoom * self.zoom_speed * dt
+        self.distance = max(self.min_distance, min(self.max_distance, self.distance))
         if is_reversing:
             self.reverse_timer += dt
         else:
-            self.reverse_timer = 0.0
+            self.reverse_timer = 0
         if self.reverse_timer >= self.reverse_delay:
             target_offset = math.pi
         else:
-            target_offset = 0.0
+            target_offset = 0
         step = self.flip_speed * dt
         if self.reverse_yaw_offset < target_offset:
             self.reverse_yaw_offset = min(self.reverse_yaw_offset + step, target_offset)

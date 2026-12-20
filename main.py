@@ -17,18 +17,23 @@ def main() -> None:
     while not pr.window_should_close():
         dt = pr.get_frame_time()
         throttle = 0
-        if pr.is_key_down(pr.KEY_W) or pr.is_key_down(pr.KEY_UP):
+        if pr.is_key_down(pr.KEY_W):
             throttle += 1
-        if pr.is_key_down(pr.KEY_S) or pr.is_key_down(pr.KEY_DOWN):
+        if pr.is_key_down(pr.KEY_S):
             throttle -= 1
         steering = 0
-        if pr.is_key_down(pr.KEY_A) or pr.is_key_down(pr.KEY_LEFT):
+        if pr.is_key_down(pr.KEY_A):
             steering += 1
-        if pr.is_key_down(pr.KEY_D) or pr.is_key_down(pr.KEY_RIGHT):
+        if pr.is_key_down(pr.KEY_D):
             steering -= 1
+        zoom = 0
+        if pr.is_key_down(pr.KEY_UP):
+            zoom += 1
+        if pr.is_key_down(pr.KEY_DOWN):
+            zoom -= 1
         is_reversing = throttle < 0
         car.update(dt, throttle, steering)
-        camera.update(dt, car, is_reversing)
+        camera.update(dt, car, is_reversing, zoom)
         pr.begin_drawing()
         pr.clear_background(pr.RAYWHITE)
         pr.begin_mode_3d(camera.camera)
