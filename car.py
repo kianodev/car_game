@@ -29,18 +29,33 @@ class Car:
         self.max_reverse_speed = max_reverse_speed  # metres / sec
         self.acceleration = acceleration  # metres / sec squared
         self.turn_speed = turn_speed  # radians / sec
+        self.brake_locked = False
 
     @property
     def y(self) -> float:
         return self.height / 2
 
     def update(self, dt: float, throttle: float, steering: float) -> None:
-        if throttle > 0:
-            self.velocity = min(self.max_speed, self.velocity + self.acceleration * dt)
+        if throttle == 0:
+            self.brake_locked = False
+        elif throttle > 0:
+            if self.velocity < 0:
+                self.velocity = min(0, self.velocity + self.acceleration * dt)
+                if self.velocity == 0:
+                    self.brake_locked = True
+            elif not self.brake_locked:
+                self.velocity = min(
+                    self.max_speed, self.velocity + self.acceleration * dt
+                )
         elif throttle < 0:
-            self.velocity = max(
-                -self.max_reverse_speed, self.velocity - self.acceleration * dt
-            )
+            if self.velocity > 0:
+                self.velocity = max(0, self.velocity - self.acceleration * dt)
+                if self.velocity == 0:
+                    self.brake_locked = True
+            elif not self.brake_locked:
+                self.velocity = max(
+                    -self.max_reverse_speed, self.velocity - self.acceleration * dt
+                )
         if self.velocity != 0:
             direction = 1 if self.velocity > 0 else -1
             self.yaw += steering * direction * self.turn_speed * dt
