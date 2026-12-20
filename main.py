@@ -46,6 +46,7 @@ def main() -> None:
         world_map.draw()
         car.draw()
         pr.end_mode_3d()
+        pr.draw_text(f"Speed: {car.velocity:.1f} m/s", 10, 10, 20, pr.DARKGRAY)
         pr.end_drawing()
     pr.close_window()
 

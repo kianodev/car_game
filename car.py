@@ -13,7 +13,8 @@ class Car:
         width: float = 2,
         height: float = 1,
         length: float = 4,
-        speed: float = 15,
+        max_speed: float = 50,
+        acceleration: float = 10,
         turn_speed: float = 2.5,
     ) -> None:
         self.x = x
@@ -22,7 +23,9 @@ class Car:
         self.width = width
         self.height = height
         self.length = length
-        self.speed = speed  # metres / sec
+        self.velocity = 0  # metres / sec
+        self.max_speed = max_speed  # metres / sec
+        self.acceleration = acceleration  # metres / sec squared
         self.turn_speed = turn_speed  # radians / sec
 
     @property
@@ -30,19 +33,20 @@ class Car:
         return self.height / 2
 
     def update(self, dt: float, throttle: float, steering: float) -> None:
-        if throttle != 0.0:
-            self.yaw += steering * throttle * self.turn_speed * dt
-        self.x -= math.sin(self.yaw) * throttle * self.speed * dt
-        self.z -= math.cos(self.yaw) * throttle * self.speed * dt
+        if throttle > 0:
+            self.velocity = min(self.max_speed, self.velocity + self.acceleration * dt)
+        if self.velocity != 0:
+            direction = 1 if self.velocity > 0 else -1
+            self.yaw += steering * direction * self.turn_speed * dt
+        self.x -= math.sin(self.yaw) * self.velocity * dt
+        self.z -= math.cos(self.yaw) * self.velocity * dt
 
     def draw(self) -> None:
         pr.rl_push_matrix()
         pr.rl_translatef(self.x, self.y, self.z)
-        pr.rl_rotatef(math.degrees(self.yaw), 0.0, 1.0, 0.0)
-        pr.draw_cube(
-            pr.Vector3(0.0, 0.0, 0.0), self.width, self.height, self.length, pr.RED
-        )
+        pr.rl_rotatef(math.degrees(self.yaw), 0, 1, 0)
+        pr.draw_cube(pr.Vector3(0, 0, 0), self.width, self.height, self.length, pr.RED)
         pr.draw_cube_wires(
-            pr.Vector3(0.0, 0.0, 0.0), self.width, self.height, self.length, pr.MAROON
+            pr.Vector3(0, 0, 0), self.width, self.height, self.length, pr.MAROON
         )
         pr.rl_pop_matrix()
