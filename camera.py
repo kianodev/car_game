@@ -26,8 +26,8 @@ class Camera:
         self.camera.fovy = fovy
         self.camera.projection = pr.CAMERA_PERSPECTIVE
 
-    def update(self, dt: float, car: Car, s_held: bool) -> None:
-        if s_held:
+    def update(self, dt: float, car: Car, is_reversing: bool) -> None:
+        if is_reversing:
             self.reverse_timer += dt
         else:
             self.reverse_timer = 0.0
