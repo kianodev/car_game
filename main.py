@@ -31,9 +31,14 @@ def main() -> None:
             zoom += 1
         if pr.is_key_down(pr.KEY_DOWN):
             zoom -= 1
+        orbit = 0
+        if pr.is_key_down(pr.KEY_LEFT):
+            orbit += 1
+        if pr.is_key_down(pr.KEY_RIGHT):
+            orbit -= 1
         is_reversing = throttle < 0
         car.update(dt, throttle, steering)
-        camera.update(dt, car, is_reversing, zoom)
+        camera.update(dt, car, is_reversing, zoom, orbit)
         pr.begin_drawing()
         pr.clear_background(pr.RAYWHITE)
         pr.begin_mode_3d(camera.camera)
