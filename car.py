@@ -1,4 +1,4 @@
-# car_game/car.py
+# car.py
 
 import math
 import pyray as pr
@@ -15,7 +15,7 @@ class Car:
         length: float = 4,
         speed: float = 15,
         turn_speed: float = 2.5,
-    ):
+    ) -> None:
         self.x = x
         self.z = z
         self.yaw = yaw  # radians (0 = -Z)
