@@ -1,6 +1,8 @@
 # camera.py
 
 from car import Car
+
+import math
 import pyray as pr
 
 
@@ -20,6 +22,8 @@ class Camera:
 
     def update(self, car: Car) -> None:
         self.camera.target = pr.Vector3(car.x, car.y, car.z)
+        offset_x = math.sin(car.yaw) * self.distance
+        offset_z = math.cos(car.yaw) * self.distance
         self.camera.position = pr.Vector3(
-            car.x, car.y + self.height, car.z + self.distance
+            car.x + offset_x, car.y + self.height, car.z + offset_z
         )
