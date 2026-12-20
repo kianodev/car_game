@@ -22,6 +22,8 @@ class Camera:
         max_distance: float = 50,
         zoom_speed: float = 20,
         orbit_speed: float = 2,
+        orbit_return_delay: float = 0.25,
+        orbit_return_speed: float = 4,
     ) -> None:
         self.distance = distance
         self.height = height
@@ -31,6 +33,8 @@ class Camera:
         self.max_distance = max_distance
         self.zoom_speed = zoom_speed
         self.orbit_speed = orbit_speed
+        self.orbit_return_delay = orbit_return_delay
+        self.orbit_return_speed = orbit_return_speed
         self.reverse_timer = 0
         self.reverse_yaw_offset = 0
         self.manual_yaw_offset = 0
@@ -40,13 +44,31 @@ class Camera:
         self.camera.projection = pr.CAMERA_PERSPECTIVE
 
     def update(
-        self, dt: float, car: Car, is_reversing: bool, zoom: float = 0, orbit: float = 0
+        self,
+        dt: float,
+        car: Car,
+        is_reversing: bool,
+        zoom: float = 0,
+        orbit: float = 0,
+        is_driving: bool = False,
     ) -> None:
         self.distance -= zoom * self.zoom_speed * dt
         self.distance = max(self.min_distance, min(self.max_distance, self.distance))
-        self.manual_yaw_offset = wrap_angle(
-            self.manual_yaw_offset + orbit * self.orbit_speed * dt
-        )
+        if orbit != 0:
+            self.orbit_return_timer = 0
+            self.manual_yaw_offset = wrap_angle(
+                self.manual_yaw_offset + orbit * self.orbit_speed * dt
+            )
+        elif is_driving and self.manual_yaw_offset != 0:
+            self.orbit_return_timer += dt
+            if self.orbit_return_timer >= self.orbit_return_delay:
+                step = self.orbit_return_speed * dt
+                if self.manual_yaw_offset > 0:
+                    self.manual_yaw_offset = max(0, self.manual_yaw_offset - step)
+                else:
+                    self.manual_yaw_offset = min(0, self.manual_yaw_offset + step)
+        else:
+            self.orbit_return_timer = 0
         if is_reversing:
             self.reverse_timer += dt
         else:

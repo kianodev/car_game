@@ -37,8 +37,9 @@ def main() -> None:
         if pr.is_key_down(pr.KEY_RIGHT):
             orbit -= 1
         is_reversing = throttle < 0
+        is_driving = throttle != 0
         car.update(dt, throttle, steering)
-        camera.update(dt, car, is_reversing, zoom, orbit)
+        camera.update(dt, car, is_reversing, zoom, orbit, is_driving)
         pr.begin_drawing()
         pr.clear_background(pr.RAYWHITE)
         pr.begin_mode_3d(camera.camera)
