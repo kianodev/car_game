@@ -1,5 +1,5 @@
 # constants.py
 
-BUILD = 20
-VERFULL = "0.0.3b"
+BUILD = 21
+VERFULL = "0.0.3c"
 VERSION = "0.0.3"

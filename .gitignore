@@ -1,2 +1,51 @@
-# Local cache
+# Python bytecode & cache
 __pycache__/
+*.py[cod]
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local configuration / secrets
+.env
+
+# SQLite databases & temp files
+*.db
+*.db-journal
+*.sqlite3
+
+# Legacy storage formats & backups
+*.bak
+*.db.bak
+*.json.bak
+
+# Packaging build artifacts
+*.egg-info/
+build/
+dist/
+
+# Pytest
+.pytest_cache/
+
+# Coverage files
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# C-bindings
+*.pyd
+*.so
+
+# Local development
+.dev/
+compile_commands.json

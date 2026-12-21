@@ -2,14 +2,12 @@
 
 Car Game is an in-development racing game prototype made in Python.
 
-## System Requirements
+## System Requirements & Installation
 
-Car Game requires `raylib`:
+Car Game requires `raylib` and Python 3.11+, install as shown below:
 ```bash
 pip install raylib
-git clone https://github.com/kianodev/car-game
+git clone https://github.com/kianodev/car_game
+cd car_game
+pip install -e .
 ```
-
-## Further Info
-
-Car Game does not currently support editable installs (`pip install -e .`) and is not packaged. It is in very early development and breaking changes are expected.
