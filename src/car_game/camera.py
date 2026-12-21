@@ -1,6 +1,6 @@
 # camera.py
 
-from car import Car
+from car_game.car import Car
 
 import math
 import pyray as pr

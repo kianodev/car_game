@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "car-game"
+dynamic = ["version"]
+description = "A prototype racing simulator made using Raylib in Python."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "raylib",
+]
+
+[project.scripts]
+car-game = "car_game.main:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "car_game.constants.VERSION" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "flake8",
+    "pytest",
+    "pytest-cov",
+]

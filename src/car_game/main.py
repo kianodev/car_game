@@ -1,9 +1,9 @@
 # main.py
 
-from camera import Camera
-from car import Car
-from constants import BUILD, VERSION
-from map import Map
+from car_game.camera import Camera
+from car_game.car import Car
+from car_game.constants import BUILD, VERSION
+from car_game.map import Map
 
 import pyray as pr
 
