@@ -1,4 +1,4 @@
-# car.py
+# src/car_game/car.py
 
 import math
 import pyray as pr

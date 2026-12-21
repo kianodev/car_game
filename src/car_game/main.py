@@ -1,4 +1,4 @@
-# main.py
+# src/car_game/main.py
 
 from car_game.camera import Camera
 from car_game.car import Car

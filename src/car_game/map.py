@@ -1,4 +1,4 @@
-# map.py
+# src/car_game/map.py
 
 import pyray as pr
 
