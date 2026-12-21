@@ -36,7 +36,7 @@ def main() -> None:
             orbit += 1
         if pr.is_key_down(pr.KEY_RIGHT):
             orbit -= 1
-        is_reversing = throttle < 0
+        is_reversing = throttle < 0 and car.velocity < 0
         is_driving = throttle != 0
         car.update(dt, throttle, steering)
         camera.update(dt, car, is_reversing, zoom, orbit, is_driving)
