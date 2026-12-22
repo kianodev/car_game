@@ -1,5 +1,7 @@
 # src/car_game/car.py
 
+from car_game.bin import _native_maths
+
 import math
 import pyray as pr
 
@@ -38,35 +40,23 @@ class Car:
         return self.height / 2
 
     def update(self, dt: float, throttle: float, steering: float) -> None:
-        if throttle == 0:
-            self.brake_locked = False
-            if self.velocity > 0:
-                self.velocity = max(0, self.velocity - self.drag * dt)
-            elif self.velocity < 0:
-                self.velocity = min(0, self.velocity + self.drag * dt)
-        elif throttle > 0:
-            if self.velocity < 0:
-                self.velocity = min(0, self.velocity + self.acceleration * dt)
-                if self.velocity == 0:
-                    self.brake_locked = True
-            elif not self.brake_locked:
-                self.velocity = min(
-                    self.max_speed, self.velocity + self.acceleration * dt
-                )
-        elif throttle < 0:
-            if self.velocity > 0:
-                self.velocity = max(0, self.velocity - self.acceleration * dt)
-                if self.velocity == 0:
-                    self.brake_locked = True
-            elif not self.brake_locked:
-                self.velocity = max(
-                    -self.max_reverse_speed, self.velocity - self.acceleration * dt
-                )
-        if self.velocity != 0:
-            direction = 1 if self.velocity > 0 else -1
-            self.yaw += steering * direction * self.turn_speed * dt
-        self.x -= math.sin(self.yaw) * self.velocity * dt
-        self.z -= math.cos(self.yaw) * self.velocity * dt
+        self.x, self.z, self.yaw, self.velocity, self.brake_locked = (
+            _native_maths.car_update(
+                self.x,
+                self.z,
+                self.yaw,
+                self.velocity,
+                self.brake_locked,
+                self.max_speed,
+                self.max_reverse_speed,
+                self.acceleration,
+                self.drag,
+                self.turn_speed,
+                dt,
+                throttle,
+                steering,
+            )
+        )
 
     def draw(self) -> None:
         pr.rl_push_matrix()
