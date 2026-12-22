@@ -36,6 +36,8 @@ typedef struct {
 
 double camera_wrap_angle(double angle);
 
-void camera_update_state(CameraState *state, const CameraParams *params, double dt, double car_x, double car_y, double car_z, double car_yaw, bool is_reversing, double zoom, double orbit, bool is_driving, CameraOutput *out);
+void camera_update_state(CameraState *state, const CameraParams *params, double dt, double car_x,
+                         double car_y, double car_z, double car_yaw, bool is_reversing, double zoom,
+                         double orbit, bool is_driving, CameraOutput *out);
 
 #endif /* CAR_GAME_CAMERA_H */

@@ -31,13 +31,13 @@ static PyObject *method_camera_update(PyObject *self, PyObject *args) {
     double orbit = 0.0;
     int is_driving = 0;
 
-    if (!PyArg_ParseTuple(
-            args, "dddddddddddddddddddpddp", &state.distance, &state.reverse_timer,
-            &state.reverse_yaw_offset, &state.manual_yaw_offset, &state.orbit_return_timer,
-            &params.height, &params.reverse_delay, &params.flip_speed, &params.min_distance,
-            &params.max_distance, &params.zoom_speed, &params.orbit_speed,
-            &params.orbit_return_delay, &params.orbit_return_speed, &dt, &car_x, &car_y, &car_z,
-            &car_yaw, &is_reversing, &zoom, &orbit, &is_driving)) {
+    if (!PyArg_ParseTuple(args, "dddddddddddddddddddpddp", &state.distance, &state.reverse_timer,
+                          &state.reverse_yaw_offset, &state.manual_yaw_offset,
+                          &state.orbit_return_timer, &params.height, &params.reverse_delay,
+                          &params.flip_speed, &params.min_distance, &params.max_distance,
+                          &params.zoom_speed, &params.orbit_speed, &params.orbit_return_delay,
+                          &params.orbit_return_speed, &dt, &car_x, &car_y, &car_z, &car_yaw,
+                          &is_reversing, &zoom, &orbit, &is_driving)) {
         return NULL;
     }
 
