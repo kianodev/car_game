@@ -1,11 +1,53 @@
 // c_src/maths/maths.c
 
 #define PY_SSIZE_T_CLEAN
+#include "camera.h"
 #include "car.h"
 #include <Python.h>
 
 static PyObject *method_ping(PyObject *self, PyObject *args) {
     return PyLong_FromLong(42);
+}
+
+static PyObject *method_wrap_angle(PyObject *self, PyObject *args) {
+    double angle = 0.0;
+    if (!PyArg_ParseTuple(args, "d", &angle)) {
+        return NULL;
+    }
+    return PyFloat_FromDouble(camera_wrap_angle(angle));
+}
+
+static PyObject *method_camera_update(PyObject *self, PyObject *args) {
+    CameraState state;
+    CameraParams params;
+    CameraOutput out;
+    double dt = 0.0;
+    double car_x = 0.0;
+    double car_y = 0.0;
+    double car_z = 0.0;
+    double car_yaw = 0.0;
+    int is_reversing = 0;
+    double zoom = 0.0;
+    double orbit = 0.0;
+    int is_driving = 0;
+
+    if (!PyArg_ParseTuple(
+            args, "dddddddddddddddddddpddp", &state.distance, &state.reverse_timer,
+            &state.reverse_yaw_offset, &state.manual_yaw_offset, &state.orbit_return_timer,
+            &params.height, &params.reverse_delay, &params.flip_speed, &params.min_distance,
+            &params.max_distance, &params.zoom_speed, &params.orbit_speed,
+            &params.orbit_return_delay, &params.orbit_return_speed, &dt, &car_x, &car_y, &car_z,
+            &car_yaw, &is_reversing, &zoom, &orbit, &is_driving)) {
+        return NULL;
+    }
+
+    camera_update_state(&state, &params, dt, car_x, car_y, car_z, car_yaw, is_reversing != 0, zoom,
+                        orbit, is_driving != 0, &out);
+
+    return Py_BuildValue("(ddddddddddd)", state.distance, state.reverse_timer,
+                         state.reverse_yaw_offset, state.manual_yaw_offset,
+                         state.orbit_return_timer, out.target_x, out.target_y, out.target_z,
+                         out.pos_x, out.pos_y, out.pos_z);
 }
 
 static PyObject *method_car_update(PyObject *self, PyObject *args) {
@@ -33,6 +75,8 @@ static PyObject *method_car_update(PyObject *self, PyObject *args) {
 static PyMethodDef MathsMethods[] = {
     {"ping", method_ping, METH_NOARGS, "Health check ping."},
     {"car_update", method_car_update, METH_VARARGS, "Step car physics natively."},
+    {"wrap_angle", method_wrap_angle, METH_VARARGS, "Wrap angle to [-pi, pi]."},
+    {"camera_update", method_camera_update, METH_VARARGS, "Step camera maths natively."},
     {NULL, NULL, 0, NULL},
 };
 

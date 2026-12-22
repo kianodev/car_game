@@ -1,13 +1,13 @@
 # src/car_game/camera.py
 
+from car_game.bin import _native_maths
 from car_game.car import Car
 
-import math
 import pyray as pr
 
 
 def wrap_angle(angle: float) -> float:
-    return (angle + math.pi) % (2 * math.pi) - math.pi
+    return _native_maths.wrap_angle(angle)
 
 
 class Camera:
@@ -53,42 +53,42 @@ class Camera:
         orbit: float = 0,
         is_driving: bool = False,
     ) -> None:
-        self.distance -= zoom * self.zoom_speed * dt
-        self.distance = max(self.min_distance, min(self.max_distance, self.distance))
-        if orbit != 0:
-            self.orbit_return_timer = 0
-            self.manual_yaw_offset = wrap_angle(
-                self.manual_yaw_offset + orbit * self.orbit_speed * dt
-            )
-        elif is_driving and self.manual_yaw_offset != 0:
-            self.orbit_return_timer += dt
-            if self.orbit_return_timer >= self.orbit_return_delay:
-                step = self.orbit_return_speed * dt
-                if self.manual_yaw_offset > 0:
-                    self.manual_yaw_offset = max(0, self.manual_yaw_offset - step)
-                else:
-                    self.manual_yaw_offset = min(0, self.manual_yaw_offset + step)
-        else:
-            self.orbit_return_timer = 0
-        if is_reversing:
-            self.reverse_timer += dt
-        else:
-            self.reverse_timer = 0
-        if self.reverse_timer >= self.reverse_delay:
-            target_offset = math.pi
-        else:
-            target_offset = 0
-        step = self.flip_speed * dt
-        if self.reverse_yaw_offset < target_offset:
-            self.reverse_yaw_offset = min(self.reverse_yaw_offset + step, target_offset)
-        elif self.reverse_yaw_offset > target_offset:
-            self.reverse_yaw_offset = max(self.reverse_yaw_offset - step, target_offset)
-        total_yaw = car.yaw + self.reverse_yaw_offset + self.manual_yaw_offset
-        offset_x = math.sin(total_yaw) * self.distance
-        offset_z = math.cos(total_yaw) * self.distance
-        self.camera.target = pr.Vector3(car.x, car.y, car.z)
-        self.camera.position = pr.Vector3(
-            car.x + offset_x,
-            car.y + self.height,
-            car.z + offset_z,
+        (
+            self.distance,
+            self.reverse_timer,
+            self.reverse_yaw_offset,
+            self.manual_yaw_offset,
+            self.orbit_return_timer,
+            target_x,
+            target_y,
+            target_z,
+            pos_x,
+            pos_y,
+            pos_z,
+        ) = _native_maths.camera_update(
+            self.distance,
+            self.reverse_timer,
+            self.reverse_yaw_offset,
+            self.manual_yaw_offset,
+            self.orbit_return_timer,
+            self.height,
+            self.reverse_delay,
+            self.flip_speed,
+            self.min_distance,
+            self.max_distance,
+            self.zoom_speed,
+            self.orbit_speed,
+            self.orbit_return_delay,
+            self.orbit_return_speed,
+            dt,
+            car.x,
+            car.y,
+            car.z,
+            car.yaw,
+            is_reversing,
+            zoom,
+            orbit,
+            is_driving,
         )
+        self.camera.target = pr.Vector3(target_x, target_y, target_z)
+        self.camera.position = pr.Vector3(pos_x, pos_y, pos_z)
