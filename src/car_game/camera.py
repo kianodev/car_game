@@ -38,6 +38,7 @@ class Camera:
         self.reverse_timer = 0
         self.reverse_yaw_offset = 0
         self.manual_yaw_offset = 0
+        self.orbit_return_timer = 0
         self.camera = pr.Camera3D()
         self.camera.up = pr.Vector3(0, 1, 0)
         self.camera.fovy = fovy
