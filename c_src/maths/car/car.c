@@ -3,8 +3,10 @@
 #include "car.h"
 #include <math.h>
 
-void car_update_state(CarState *state, const CarParams *params, double dt, double throttle,
-                      double steering) {
+static const double PHYSICS_STEP_DT = 1.0 / 240.0;
+
+static void car_step_once(CarState *state, const CarParams *params, double dt, double throttle,
+                          double steering) {
     if (throttle == 0.0) {
         state->brake_locked = false;
         if (state->velocity > 0.0) {
@@ -41,4 +43,21 @@ void car_update_state(CarState *state, const CarParams *params, double dt, doubl
 
     state->x -= sin(state->yaw) * state->velocity * dt;
     state->z -= cos(state->yaw) * state->velocity * dt;
+}
+
+void car_update_state(CarState *state, const CarParams *params, double dt, double throttle,
+                      double steering) {
+    if (dt <= 0.0) {
+        return;
+    }
+
+    double remaining = dt;
+    while (remaining > PHYSICS_STEP_DT) {
+        car_step_once(state, params, PHYSICS_STEP_DT, throttle, steering);
+        remaining -= PHYSICS_STEP_DT;
+    }
+
+    if (remaining > 0.0) {
+        car_step_once(state, params, remaining, throttle, steering);
+    }
 }

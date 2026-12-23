@@ -2,11 +2,13 @@
 
 from car_game.car import Car
 
+import math
+
 
 def test_car_accelerates_forward() -> None:
     car = Car()
     car.update(dt=1.0, throttle=1, steering=0)
-    assert car.velocity == car.acceleration
+    assert math.isclose(car.velocity, car.acceleration)
     assert car.z < 0  # yaw=0 faces -Z
 
 
