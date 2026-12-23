@@ -17,6 +17,18 @@ static PyObject *method_wrap_angle(PyObject *self, PyObject *args) {
     return PyFloat_FromDouble(camera_wrap_angle(angle));
 }
 
+static PyObject *method_compute_turn_speed(PyObject *self, PyObject *args) {
+    double velocity = 0.0;
+    CarParams params = {0};
+
+    if (!PyArg_ParseTuple(args, "dddd", &velocity, &params.turn_speed,
+                          &params.min_turn_speed_threshold, &params.high_speed_turn_falloff)) {
+        return NULL;
+    }
+
+    return PyFloat_FromDouble(car_compute_turn_speed(velocity, &params));
+}
+
 static PyObject *method_camera_update(PyObject *self, PyObject *args) {
     CameraState state;
     CameraParams params;
@@ -74,6 +86,8 @@ static PyObject *method_car_update(PyObject *self, PyObject *args) {
 
 static PyMethodDef MathsMethods[] = {
     {"ping", method_ping, METH_NOARGS, "Health check ping."},
+    {"compute_turn_speed", method_compute_turn_speed, METH_VARARGS,
+     "Compute velocity-scaled turn speed."},
     {"car_update", method_car_update, METH_VARARGS, "Step car physics natively."},
     {"wrap_angle", method_wrap_angle, METH_VARARGS, "Wrap angle to [-pi, pi]."},
     {"camera_update", method_camera_update, METH_VARARGS, "Step camera maths natively."},

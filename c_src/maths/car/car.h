@@ -19,7 +19,11 @@ typedef struct {
     double acceleration;
     double drag;
     double turn_speed;
+    double min_turn_speed_threshold;
+    double high_speed_turn_falloff;
 } CarParams;
+
+double car_compute_turn_speed(double velocity, const CarParams *params);
 
 void car_update_state(CarState *state, const CarParams *params, double dt, double throttle,
                       double steering);

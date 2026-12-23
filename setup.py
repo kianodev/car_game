@@ -7,6 +7,7 @@ native_maths = Extension(
     sources=[
         "c_src/maths/maths.c",
         "c_src/maths/car/car.c",
+        "c_src/maths/car/steering.c",
         "c_src/maths/camera/camera.c",
     ],
     include_dirs=["c_src/maths"],
