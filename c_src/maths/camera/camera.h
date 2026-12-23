@@ -1,4 +1,4 @@
-// c_src/maths/camera.h
+// c_src/maths/camera/camera.h
 
 #ifndef CAR_GAME_CAMERA_H
 #define CAR_GAME_CAMERA_H

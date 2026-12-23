@@ -1,4 +1,4 @@
-// c_src/maths/car.h
+// c_src/maths/car/car.h
 
 #ifndef CAR_GAME_CAR_H
 #define CAR_GAME_CAR_H
@@ -24,4 +24,4 @@ typedef struct {
 void car_update_state(CarState *state, const CarParams *params, double dt, double throttle,
                       double steering);
 
-#endif /* CAR_GAME_CAR.H */
+#endif /* CAR_GAME_CAR_H */

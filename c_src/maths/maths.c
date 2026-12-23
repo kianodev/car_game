@@ -1,8 +1,8 @@
 // c_src/maths/maths.c
 
 #define PY_SSIZE_T_CLEAN
-#include "camera.h"
-#include "car.h"
+#include "camera/camera.h"
+#include "car/car.h"
 #include <Python.h>
 
 static PyObject *method_ping(PyObject *self, PyObject *args) {

@@ -1,4 +1,4 @@
-// c_src/maths/camera.c
+// c_src/maths/camera/camera.c
 
 #include "camera.h"
 #include <math.h>
