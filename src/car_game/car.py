@@ -20,6 +20,8 @@ class Car:
         acceleration: float = 10,
         drag: float = 2.5,
         turn_speed: float = 2.5,
+        min_turn_speed_threshold: float = 6,
+        high_speed_turn_falloff: float = 0.04,
     ) -> None:
         self.x = x
         self.z = z
@@ -33,6 +35,8 @@ class Car:
         self.acceleration = acceleration  # metres / sec squared
         self.drag = drag  # metres / sec squared
         self.turn_speed = turn_speed  # radians / sec
+        self.min_turn_speed_threshold = min_turn_speed_threshold
+        self.high_speed_turn_falloff = high_speed_turn_falloff
         self.brake_locked = False
 
     @property
@@ -52,6 +56,8 @@ class Car:
                 self.acceleration,
                 self.drag,
                 self.turn_speed,
+                self.min_turn_speed_threshold,
+                self.high_speed_turn_falloff,
                 dt,
                 throttle,
                 steering,

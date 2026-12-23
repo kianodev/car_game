@@ -70,10 +70,11 @@ static PyObject *method_car_update(PyObject *self, PyObject *args) {
     double throttle = 0.0;
     double steering = 0.0;
 
-    if (!PyArg_ParseTuple(args, "ddddpdddddddd", &state.x, &state.z, &state.yaw, &state.velocity,
+    if (!PyArg_ParseTuple(args, "ddddpdddddddddd", &state.x, &state.z, &state.yaw, &state.velocity,
                           &brake_locked, &params.max_speed, &params.max_reverse_speed,
-                          &params.acceleration, &params.drag, &params.turn_speed, &dt, &throttle,
-                          &steering)) {
+                          &params.acceleration, &params.drag, &params.turn_speed,
+                          &params.min_turn_speed_threshold, &params.high_speed_turn_falloff, &dt,
+                          &throttle, &steering)) {
         return NULL;
     }
 

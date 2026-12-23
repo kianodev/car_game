@@ -35,7 +35,8 @@ void car_update_state(CarState *state, const CarParams *params, double dt, doubl
 
     if (state->velocity != 0.0) {
         double direction = (state->velocity > 0.0) ? 1.0 : -1.0;
-        state->yaw += steering * direction * params->turn_speed * dt;
+        double effective_turn_speed = car_compute_turn_speed(state->velocity, params);
+        state->yaw += steering * direction * effective_turn_speed * dt;
     }
 
     state->x -= sin(state->yaw) * state->velocity * dt;
